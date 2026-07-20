@@ -39,13 +39,24 @@ def clear():
 def backspace():
     st.session_state.expression = st.session_state.expression[:-1]
 
+def sin_deg(x):
+    return math.sin(math.radians(x))
+
+
+def cos_deg(x):
+    return math.cos(math.radians(x))
+
+
+def tan_deg(x):
+    return math.tan(math.radians(x))
+
 def to_eval_string(expr):
     # Convert the friendly symbols the user sees
     # into real Python/math code, only at eval time.
 
-    expr = expr.replace("sin(", "math.sin(")
-    expr = expr.replace("cos(", "math.cos(")
-    expr = expr.replace("tan(", "math.tan(")
+    expr = expr.replace("sin(", "sin_deg(")
+    expr = expr.replace("cos(", "cos_deg(")
+    expr = expr.replace("tan(", "tan_deg(")
     expr = expr.replace("exp(", "math.exp(")
     expr = expr.replace("√(", "math.sqrt(")
     expr = expr.replace("π", "math.pi")
