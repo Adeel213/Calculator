@@ -67,10 +67,18 @@ def to_eval_string(expr):
     expr = re.sub(r"\be\b", "math.e", expr)
 
     return expr
+def close_brackets(expr):
+    open_count = expr.count("(")
+    close_count = expr.count(")")
+
+    if open_count > close_count:
+        expr += ")" * (open_count - close_count)
+
+    return expr
 
 def calculate():
     try:
-        expression = st.session_state.expression
+        expression = close_brackets(st.session_state.expression)
         eval_string = to_eval_string(expression)
 
         result = eval(
