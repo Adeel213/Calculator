@@ -9,7 +9,7 @@ st.set_page_config(
     layout="centered"
 )
 
-st.title("Scientific Calculator", text_alignment= 'center')
+st.title("Adeel's Scientific Calculator", text_alignment= 'center')
 
 # Session State
 
