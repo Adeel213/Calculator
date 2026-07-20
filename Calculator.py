@@ -31,13 +31,15 @@ def add(value):
         st.session_state.calculated = False
 
     st.session_state.expression += value
-
+    st.rerun()
 
 def clear():
     st.session_state.expression = ""
+    st.rerun()
 
 def backspace():
     st.session_state.expression = st.session_state.expression[:-1]
+    st.rerun()
 
 def sin_deg(x):
     return math.sin(math.radians(x))
@@ -95,6 +97,7 @@ def calculate():
         st.session_state.answer = result
         st.session_state.expression = str(result)
         st.session_state.calculated = True
+        st.rerun()
 
     except Exception:
         st.session_state.expression = "Error"
@@ -116,7 +119,7 @@ buttons = [
     ["0", ".", "Ans", "+", "="]
 
 ]
-
+display = st.empty()
 # Create Buttons (state gets updated here)
 
 for row in buttons:
@@ -187,8 +190,8 @@ for row in buttons:
 
 # Display
 
-st.text_input(
+display.text_input(
     "Output",
-    key="expression",
-    on_change=calculate
+    value=st.session_state.expression,
+    disabled=False
 )
