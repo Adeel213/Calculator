@@ -18,19 +18,7 @@ No OOP — just plain functions and Streamlit's session state.
 - Every button click updates one shared variable called `expression`, stored in Streamlit's `session_state`.
 - Scientific symbols (`sin(`, `π`, `√(`, etc.) are shown in a friendly way on screen.
 - When you press `=` or Enter, the expression is converted into real Python math code and calculated using `eval()`.
-- `eval()` is locked down to only allow basic math — no other Python code can run through it.
-
-## How to run
-
-1. Install Streamlit:
-   ```
-   pip install streamlit
-   ```
-2. Run the app:
-   ```
-   streamlit run calculator.py
-   ```
-3. It will open in your browser automatically.
+- `eval()` is locked down to only allow basic math — no other Python code can run through it. You can use it https://adeel-calculator.streamlit.app/
 
 ## Tech used
 
